@@ -1,0 +1,14 @@
+spring:
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: jt-group-1
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.kafka_consumer_demo.dto"  # 👈 IMPORTANT: Add this line
+        # Ya specific package:
+        # spring.json.trusted.packages: "com.example.model"
+
+server:
+  port: 9292
